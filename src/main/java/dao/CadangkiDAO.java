@@ -6,7 +6,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 
 import model.CaDangKi;
-import model.ThongTinDangKiBacSi;
+import model.ThongTinLichLamBacSi;
 import model.TuanLamViec;
 
 public class CadangkiDAO extends DAO {

@@ -45,7 +45,7 @@
 </head>
 <body>
 <%
-    ThanhVien currentQL = (ThanhVien)session.getAttribute("quanly");
+ThanhVien currentQL = (ThanhVien)session.getAttribute("quanly");
     if(currentQL == null){
         response.sendRedirect("dangnhap.jsp?err=timeout"); 
         return;
@@ -63,13 +63,13 @@
     TuanLamViec tuanHienTai = tuanDAO.getTuanById(idTuanlamviec);
     ArrayList<CaDangKi> listTatCaCa = caDAO.getDSCaTheoTuan(idTuanlamviec);
     
-    ArrayList<ThongTinDangKiBacSi> listDKBS = 
-            (ArrayList<ThongTinDangKiBacSi>)session.getAttribute("listDangKyBacSi");
+    ArrayList<ThongTinLichLamBacSi> listDKBS = 
+            (ArrayList<ThongTinLichLamBacSi>)session.getAttribute("listDangKyBacSi");
         if (listDKBS == null) {
-            listDKBS = new ArrayList<ThongTinDangKiBacSi>();
+            listDKBS = new ArrayList<ThongTinLichLamBacSi>();
         }
         Set<Integer> registeredCaIds = new HashSet<>();
-        for (ThongTinDangKiBacSi dk : listDKBS) {
+        for (ThongTinLichLamBacSi dk : listDKBS) {
             if (dk.getCaDangKi() != null) {
                 registeredCaIds.add(dk.getCaDangKi().getId());
             }
@@ -88,7 +88,6 @@
     String tenTuanHienThi = (tuanHienTai != null && tuanHienTai.getNgayBatDau() != null && tuanHienTai.getNgayKetThuc() != null) 
         ? "(từ " + tuanHienTai.getNgayBatDau() + " – " + tuanHienTai.getNgayKetThuc() + ")"
         : "(Tuần không xác định)";
-    
 %>
 <div>
     <h2>Chọn ca đăng kí cho BS: <%= bsDangChon.getHoTen() %></h2>

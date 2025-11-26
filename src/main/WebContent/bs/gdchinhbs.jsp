@@ -54,6 +54,7 @@ if(bs == null){
 <a href="gddangkilich.jsp">
 	<button>Đăng kí lịch làm việc</button>
 </a>
+<br/>
 <a href="../dodangxuat.jsp">
     <button style="background-color: #dc3545; color: white;">Đăng xuất</button>
 </a>

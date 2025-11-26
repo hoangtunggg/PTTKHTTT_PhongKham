@@ -8,9 +8,9 @@
 </head>
 <body>
 <%
-    BacSi currentBS = (BacSi)session.getAttribute("bacsi");
-    ArrayList<ThongTinDangKiBacSi> listDKBS = 
-        (ArrayList<ThongTinDangKiBacSi>)session.getAttribute("listDangKyBacSi");
+BacSi currentBS = (BacSi)session.getAttribute("bacsi");
+    ArrayList<ThongTinLichLamBacSi> listDKBS = 
+        (ArrayList<ThongTinLichLamBacSi>)session.getAttribute("listDangKyBacSi");
     boolean success = false;
     String statusMessage = "";
 
@@ -22,7 +22,7 @@
     if (listDKBS == null || listDKBS.isEmpty()) {
         statusMessage = "Chưa có ca làm việc nào để lưu. Vui lòng thêm lịch trước.";
     } else {
-        ThongtindkibsiDAO ttDKBSDAO = new ThongtindkibsiDAO();
+        ThongtinlichlambacsiDAO ttDKBSDAO = new ThongtinlichlambacsiDAO();
         success = ttDKBSDAO.luuDangKyBacSi(listDKBS); 
         
         if (success) {

@@ -6,7 +6,6 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Lên lịch làm việc</title>
 <style>
-    /* CSS cơ bản cho giao diện */
     body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
     .container { width: 600px; margin: 0 auto; border: 1px solid #ccc; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
     h2 { color: #333; }

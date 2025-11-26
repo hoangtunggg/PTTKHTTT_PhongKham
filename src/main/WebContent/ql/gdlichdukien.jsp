@@ -6,7 +6,6 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Lịch Làm Việc Dự Kiến</title>
 <style>
-    /* CSS cơ bản */
     body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
     .container { width: 90%; margin: 0 auto; padding: 20px; }
     h2 { margin-bottom: 5px; }
@@ -30,7 +29,7 @@
 </head>
 <body>
 <%
-	ThanhVien currentQL = (ThanhVien)session.getAttribute("quanly");
+ThanhVien currentQL = (ThanhVien)session.getAttribute("quanly");
 	if(currentQL == null){
 	    response.sendRedirect("dangnhap.jsp?err=timeout");
 	    return;
@@ -38,9 +37,9 @@
 	
 	BacSi bs = null;
 	String maBacsi = null;
-	ArrayList<ThongTinDangKiBacSi> listDKBS = null;
+	ArrayList<ThongTinLichLamBacSi> listDKBS = null;
 	
-	ThongtindkibsiDAO ttDKBSDAO = new ThongtindkibsiDAO();
+	ThongtinlichlambacsiDAO ttDKBSDAO = new ThongtinlichlambacsiDAO();
     TuanlamviecDAO tuanDAO = new TuanlamviecDAO();
     CadangkiDAO caDAO = new CadangkiDAO();
     BacsiDAO bsiDAO = new BacsiDAO();
@@ -76,9 +75,9 @@
     
     String action = request.getParameter("action");
     
-    listDKBS = (ArrayList<ThongTinDangKiBacSi>)session.getAttribute("listDangKyBacSi");
+    listDKBS = (ArrayList<ThongTinLichLamBacSi>)session.getAttribute("listDangKyBacSi");
     if (listDKBS == null || (action == null && !listDKBS.isEmpty() && !listDKBS.get(0).getBacSi().getMaBS().equals(maBacsi))) {
-        listDKBS = new ArrayList<ThongTinDangKiBacSi>();
+        listDKBS = new ArrayList<ThongTinLichLamBacSi>();
     }
 
     TuanLamViec tuanHienTai = tuanDAO.getTuanById(idTuanlamviec);
@@ -88,7 +87,7 @@
     if ((action == null)||(action.trim().length() ==0)) {       
         if (idTuanlamviec > 0 && listDKBS.isEmpty()) { 
             listDKBS = ttDKBSDAO.getDKiCuaBS(maBacsi, idTuanlamviec); 
-            if (listDKBS == null) { listDKBS = new ArrayList<ThongTinDangKiBacSi>(); }
+            if (listDKBS == null) { listDKBS = new ArrayList<ThongTinLichLamBacSi>(); }
         } 
         
 	} else if (action.equalsIgnoreCase("sua")) { 
@@ -104,9 +103,9 @@
         
         if (idCaCuObj != null) {
             int idCaCu = idCaCuObj.intValue();
-            Iterator<ThongTinDangKiBacSi> iterator = listDKBS.iterator();
+            Iterator<ThongTinLichLamBacSi> iterator = listDKBS.iterator();
             while (iterator.hasNext()) {
-                ThongTinDangKiBacSi dk = iterator.next();
+                ThongTinLichLamBacSi dk = iterator.next();
                 if (dk.getCaDangKi() != null && dk.getCaDangKi().getId() == idCaCu) {
                     iterator.remove(); break;
                 }
@@ -117,7 +116,7 @@
         if(idCaDangKi > 0){   
         	CaDangKi caMoi = caDAO.getCaDangKiByID(idCaDangKi);
             if (caMoi != null) {
-                ThongTinDangKiBacSi dkMoi = new ThongTinDangKiBacSi();
+                ThongTinLichLamBacSi dkMoi = new ThongTinLichLamBacSi();
                 dkMoi.setCaDangKi(caMoi);
                 dkMoi.setBacSi(bs);
                 dkMoi.setNgayTao(new java.sql.Date(System.currentTimeMillis()));
@@ -131,9 +130,9 @@
         try { idCaDangKiCanXoa = Integer.parseInt(request.getParameter("idCa")); } catch(NumberFormatException e) { }
         
         if (idCaDangKiCanXoa > 0) {
-            Iterator<ThongTinDangKiBacSi> iterator = listDKBS.iterator();
+            Iterator<ThongTinLichLamBacSi> iterator = listDKBS.iterator();
             while (iterator.hasNext()) {
-                ThongTinDangKiBacSi dk = iterator.next();
+                ThongTinLichLamBacSi dk = iterator.next();
                 if (dk.getCaDangKi() != null && dk.getCaDangKi().getId() == idCaDangKiCanXoa) {
                     iterator.remove(); break;
                 }
@@ -145,9 +144,9 @@
 %>
 
 <div class="container">
-    <h2>Lịch làm việc của BS: <%= bs.getHoTen() %></h2>
+    <h2>Lịch làm việc của BS: <%=bs.getHoTen()%></h2>
     
-    <p class="tuan-info">Tuần làm việc (từ <%= ngayBatDau %> – <%= ngayKetThuc %>)</p>
+    <p class="tuan-info">Tuần làm việc (từ <%=ngayBatDau%> – <%=ngayKetThuc%>)</p>
 
     <table>
         <thead>
@@ -163,22 +162,22 @@
             </tr>
         </thead>
         <tbody>
-            <% 
-                if (listDKBS.isEmpty()) { 
-                %>
+            <%
+            if (listDKBS.isEmpty()) {
+            %>
                     <tr>
                         <td colspan="8" style="text-align: center;">Chưa có lịch đăng ký nào của bác sĩ này trong tuần.</td>
                     </tr>
-                <% 
+                <%
                 } else {
-                    int stt = 1;
-                    for (ThongTinDangKiBacSi dk : listDKBS) {
-                        String ngayLamViec = dk.getCaDangKi().getNgayLamViec();
-                        String caLamViec = dk.getCaDangKi().getCaLamViec();
-                        int idCaHienTai = dk.getCaDangKi().getId();
-                        
-                        String ghiChu = "-";
-                        String trangThai = dk.getTrangThai();
+                                    int stt = 1;
+                                    for (ThongTinLichLamBacSi dk : listDKBS) {
+                                        String ngayLamViec = dk.getCaDangKi().getNgayLamViec();
+                                        String caLamViec = dk.getCaDangKi().getCaLamViec();
+                                        int idCaHienTai = dk.getCaDangKi().getId();
+                                        
+                                        String ghiChu = "-";
+                                        String trangThai = dk.getTrangThai();
                 %>
                     <tr>
                         <td><%= stt++ %></td>

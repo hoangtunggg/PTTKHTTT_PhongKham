@@ -2,7 +2,7 @@ package model;
 
 import java.sql.Date;
 
-public class ThongTinDangKiBacSi {
+public class ThongTinLichLamBacSi {
 
     private int id;
     private Date ngayTao;
@@ -10,10 +10,10 @@ public class ThongTinDangKiBacSi {
     private CaDangKi caDangKi; 
     private BacSi bacSi; 
 
-    public ThongTinDangKiBacSi() {
+    public ThongTinLichLamBacSi() {
     }
 
-    public ThongTinDangKiBacSi(int id, Date ngayTao, String trangThai, CaDangKi caDangKi, BacSi bacSi) {
+    public ThongTinLichLamBacSi(int id, Date ngayTao, String trangThai, CaDangKi caDangKi, BacSi bacSi) {
         this.id = id;
         this.ngayTao = ngayTao;
         this.trangThai = trangThai;

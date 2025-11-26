@@ -31,122 +31,121 @@
 <body>
     
 	<%
-	BacSi currentBS = (BacSi)session.getAttribute("bacsi");
-	if(currentBS == null){
-	    response.sendRedirect("dangnhap.jsp?err=timeout");
-	    return;
-	}
+    	BacSi currentBS = (BacSi)session.getAttribute("bacsi");
+    	    		if(currentBS == null){
+    	    		    response.sendRedirect("dangnhap.jsp?err=timeout");
+    	    		    return;
+    	    		}
 
-	ArrayList<ThongTinDangKiBacSi> listDKBS = null;
-    int idTuanlamviec = 0;
-    String maBacsi = currentBS.getMaBS();
+    	    		ArrayList<ThongTinLichLamBacSi> listDKBS = null;
+    	    	    int idTuanlamviec = 0;
+    	    	    String maBacsi = currentBS.getMaBS();
 
-	ThongtindkibsiDAO ttDKBSDAO = new ThongtindkibsiDAO();
-	TuanlamviecDAO tuanDao = new TuanlamviecDAO();
-	CadangkiDAO caDAO = new CadangkiDAO();
-	
-	String action = request.getParameter("action");
-    
-    listDKBS = (ArrayList<ThongTinDangKiBacSi>)session.getAttribute("listDangKyBacSi");
-    if (listDKBS == null) {
-        listDKBS = new ArrayList<ThongTinDangKiBacSi>();
-    }
-    
-	if ((action == null)||(action.trim().length() ==0)) { 
-        if (session.getAttribute("idTuanlamviec") != null) {
-            idTuanlamviec = (int)session.getAttribute("idTuanlamviec");
-        } else {
-            idTuanlamviec = tuanDao.getTuanhtai(); 
-        }
+    	    		ThongtinlichlambacsiDAO ttDKBSDAO = new ThongtinlichlambacsiDAO();
+    	    		TuanlamviecDAO tuanDao = new TuanlamviecDAO();
+    	    		CadangkiDAO caDAO = new CadangkiDAO();
+    	    		
+    	    		String action = request.getParameter("action");
+    	    	    
+    	    	    listDKBS = (ArrayList<ThongTinLichLamBacSi>)session.getAttribute("listDangKyBacSi");
+    	    	    if (listDKBS == null) {
+    	    	        listDKBS = new ArrayList<ThongTinLichLamBacSi>();
+    	    	    }
+    	    	    
+    	    		if ((action == null)||(action.trim().length() ==0)) { 
+    	    	        if (session.getAttribute("idTuanlamviec") != null) {
+    	    	            idTuanlamviec = (int)session.getAttribute("idTuanlamviec");
+    	    	        } else {
+    	    	            idTuanlamviec = tuanDao.getTuanhtai(); 
+    	    	        }
 
-        session.setAttribute("idTuanlamviec", idTuanlamviec);
-        
-        if (idTuanlamviec > 0 && listDKBS.isEmpty()) { 
-            listDKBS = ttDKBSDAO.getDKiCuaBS(maBacsi, idTuanlamviec); 
-            if (listDKBS == null) {
-                listDKBS = new ArrayList<ThongTinDangKiBacSi>();
-            }
-        } 
-        
-	} else if (action.equalsIgnoreCase("sua")) { 
-	    String idCaEdit = request.getParameter("idCa");
-        if (idCaEdit != null) {
-            session.setAttribute("idCaCuDangSua", Integer.parseInt(idCaEdit)); 
-        }
-        response.sendRedirect("gdchoncadangki.jsp");
-        return; 
-        
-	} else if (action.equalsIgnoreCase("them")) {
-        int idCaDangKi = 0;
-        try { idCaDangKi = Integer.parseInt(request.getParameter("idCa")); } catch(NumberFormatException e) { }
+    	    	        session.setAttribute("idTuanlamviec", idTuanlamviec);
+    	    	        
+    	    	        if (idTuanlamviec > 0 && listDKBS.isEmpty()) { 
+    	    	            listDKBS = ttDKBSDAO.getDKiCuaBS(maBacsi, idTuanlamviec); 
+    	    	            if (listDKBS == null) {
+    	    	                listDKBS = new ArrayList<ThongTinLichLamBacSi>();
+    	    	            }
+    	    	        } 
+    	    	        
+    	    		} else if (action.equalsIgnoreCase("sua")) { 
+    	    		    String idCaEdit = request.getParameter("idCa");
+    	    	        if (idCaEdit != null) {
+    	    	            session.setAttribute("idCaCuDangSua", Integer.parseInt(idCaEdit)); 
+    	    	        }
+    	    	        response.sendRedirect("gdchoncadangki.jsp");
+    	    	        return; 
+    	    	        
+    	    		} else if (action.equalsIgnoreCase("them")) {
+    	    	        int idCaDangKi = 0;
+    	    	        try { idCaDangKi = Integer.parseInt(request.getParameter("idCa")); } catch(NumberFormatException e) { }
 
-        Integer idCaCuObj = (Integer) session.getAttribute("idCaCuDangSua");
-        
-        if (idCaCuObj != null) {
-            int idCaCu = idCaCuObj.intValue();
-            Iterator<ThongTinDangKiBacSi> iterator = listDKBS.iterator();
-            while (iterator.hasNext()) {
-                ThongTinDangKiBacSi dk = iterator.next();
-                if (dk.getCaDangKi() != null && dk.getCaDangKi().getId() == idCaCu) {
-                    iterator.remove(); 
-                    break;
-                }
-            }
-            session.removeAttribute("idCaCuDangSua");
-        } 
-        
-        if(idCaDangKi > 0){   
-        	CaDangKi caMoi = caDAO.getCaDangKiByID(idCaDangKi);
-            if (caMoi != null) {
-                ThongTinDangKiBacSi dkMoi = new ThongTinDangKiBacSi();
-                dkMoi.setCaDangKi(caMoi);
-                dkMoi.setBacSi(currentBS);
-                dkMoi.setNgayTao(new java.sql.Date(System.currentTimeMillis()));
-                dkMoi.setTrangThai("CHO_DUYET");
-                listDKBS.add(dkMoi);
-            }
-        }
-        
-	} else if (action.equalsIgnoreCase("xoa")) {
-        int idCaDangKiCanXoa = 0;
-        try {
-            idCaDangKiCanXoa = Integer.parseInt(request.getParameter("idCa"));
-        } catch(NumberFormatException e) {
-        }
-        
-        if (idCaDangKiCanXoa > 0) {
-            Iterator<ThongTinDangKiBacSi> iterator = listDKBS.iterator();
-            while (iterator.hasNext()) {
-                ThongTinDangKiBacSi dk = iterator.next();
-                if (dk.getCaDangKi() != null && dk.getCaDangKi().getId() == idCaDangKiCanXoa) {
-                    iterator.remove();
-                    break;
-                }
-            }
-        }
-	}
-    
-	session.setAttribute("listDangKyBacSi", listDKBS);
-	
-	int totalCaTrongTuan = listDKBS.size();
-    String tenBacSi = currentBS.getHoTen(); 
-    String tenChuyenKhoa = currentBS.getChuyenKhoa().getTenKhoa();
-    
-    TuanLamViec tuanHienTai = tuanDao.getTuanById((Integer) session.getAttribute("idTuanlamviec"));
-    String ngayBatDau = tuanHienTai.getNgayBatDau().toString();
-    String ngayKetThuc = tuanHienTai.getNgayKetThuc().toString();
-	
-    boolean allApproved = listDKBS.stream().allMatch(dk -> "DA_DUYET".equalsIgnoreCase(dk.getTrangThai()));
-    
-	%>
+    	    	        Integer idCaCuObj = (Integer) session.getAttribute("idCaCuDangSua");
+    	    	        
+    	    	        if (idCaCuObj != null) {
+    	    	            int idCaCu = idCaCuObj.intValue();
+    	    	            Iterator<ThongTinLichLamBacSi> iterator = listDKBS.iterator();
+    	    	            while (iterator.hasNext()) {
+    	    	                ThongTinLichLamBacSi dk = iterator.next();
+    	    	                if (dk.getCaDangKi() != null && dk.getCaDangKi().getId() == idCaCu) {
+    	    	                    iterator.remove(); 
+    	    	                    break;
+    	    	                }
+    	    	            }
+    	    	            session.removeAttribute("idCaCuDangSua");
+    	    	        } 
+    	    	        
+    	    	        if(idCaDangKi > 0){   
+    	    	        	CaDangKi caMoi = caDAO.getCaDangKiByID(idCaDangKi);
+    	    	            if (caMoi != null) {
+    	    	                ThongTinLichLamBacSi dkMoi = new ThongTinLichLamBacSi();
+    	    	                dkMoi.setCaDangKi(caMoi);
+    	    	                dkMoi.setBacSi(currentBS);
+    	    	                dkMoi.setNgayTao(new java.sql.Date(System.currentTimeMillis()));
+    	    	                dkMoi.setTrangThai("CHO_DUYET");
+    	    	                listDKBS.add(dkMoi);
+    	    	            }
+    	    	        }
+    	    	        
+    	    		} else if (action.equalsIgnoreCase("xoa")) {
+    	    	        int idCaDangKiCanXoa = 0;
+    	    	        try {
+    	    	            idCaDangKiCanXoa = Integer.parseInt(request.getParameter("idCa"));
+    	    	        } catch(NumberFormatException e) {
+    	    	        }
+    	    	        
+    	    	        if (idCaDangKiCanXoa > 0) {
+    	    	            Iterator<ThongTinLichLamBacSi> iterator = listDKBS.iterator();
+    	    	            while (iterator.hasNext()) {
+    	    	                ThongTinLichLamBacSi dk = iterator.next();
+    	    	                if (dk.getCaDangKi() != null && dk.getCaDangKi().getId() == idCaDangKiCanXoa) {
+    	    	                    iterator.remove();
+    	    	                    break;
+    	    	                }
+    	    	            }
+    	    	        }
+    	    		}
+    	    	    
+    	    		session.setAttribute("listDangKyBacSi", listDKBS);
+    	    		
+    	    		int totalCaTrongTuan = listDKBS.size();
+    	    	    String tenBacSi = currentBS.getHoTen(); 
+    	    	    String tenChuyenKhoa = currentBS.getChuyenKhoa().getTenKhoa();
+    	    	    
+    	    	    TuanLamViec tuanHienTai = tuanDao.getTuanById((Integer) session.getAttribute("idTuanlamviec"));
+    	    	    String ngayBatDau = tuanHienTai.getNgayBatDau().toString();
+    	    	    String ngayKetThuc = tuanHienTai.getNgayKetThuc().toString();
+    	    		
+    	    	    boolean allApproved = listDKBS.stream().allMatch(dk -> "DA_DUYET".equalsIgnoreCase(dk.getTrangThai()));
+    	%>
 
     <div class="container">
         <h2>Đăng kí lịch</h2>
 
         <div class="info">
-            <p><strong>Họ tên:</strong> <%= tenBacSi %></p>
-            <p><strong>Chuyên khoa:</strong> <%= tenChuyenKhoa %></p>
-            <p><strong>Tổng số ca trong tuần:</strong> <%= totalCaTrongTuan %></p>
+            <p><strong>Họ tên:</strong> <%=tenBacSi%></p>
+            <p><strong>Chuyên khoa:</strong> <%=tenChuyenKhoa%></p>
+            <p><strong>Tổng số ca trong tuần:</strong> <%=totalCaTrongTuan%></p>
         </div>
 
         <h3>Các lịch đã đăng kí:</h3>
@@ -162,30 +161,30 @@
                 </tr>
             </thead>
             <tbody>
-                <% 
-                if (listDKBS.isEmpty()) { 
+                <%
+                if (listDKBS.isEmpty()) {
                 %>
                     <tr>
                         <td colspan="6" style="text-align: center;">Chưa có lịch làm việc nào được đăng kí trong tuần này.</td>
                     </tr>
-                <% 
+                <%
                 } else {
-                    int stt = 1;
-                    for (ThongTinDangKiBacSi dk : listDKBS) {
-                        String ngayLamViec = dk.getCaDangKi().getNgayLamViec();
-                        String caLamViec = dk.getCaDangKi().getCaLamViec();
-                        int idCaHienTai = dk.getCaDangKi().getId();
-                        
-                        String trangThai = (dk.getTrangThai() != null) ? dk.getTrangThai() : "CHUA_DUYET";
-                        boolean isApproved = "DA_DUYET".equalsIgnoreCase(trangThai);
-                        
-                        String linkSuaHtml = isApproved 
-                                ? "<span class='disabled-link'>Sửa</span>"
-                                : "<a href=\"gddangkilich.jsp?action=sua&idCa=" + idCaHienTai + "\">Sửa</a>";
-                                
-                        String linkXoaHtml = isApproved 
-                                ? "<span class='disabled-link'>Xóa</span>"
-                                : "<a href=\"gddangkilich.jsp?action=xoa&idCa=" + idCaHienTai + "\">Xóa</a>";
+                                    int stt = 1;
+                                    for (ThongTinLichLamBacSi dk : listDKBS) {
+                                        String ngayLamViec = dk.getCaDangKi().getNgayLamViec();
+                                        String caLamViec = dk.getCaDangKi().getCaLamViec();
+                                        int idCaHienTai = dk.getCaDangKi().getId();
+                                        
+                                        String trangThai = (dk.getTrangThai() != null) ? dk.getTrangThai() : "CHUA_DUYET";
+                                        boolean isApproved = "DA_DUYET".equalsIgnoreCase(trangThai);
+                                        
+                                        String linkSuaHtml = isApproved 
+                                                ? "<span class='disabled-link'>Sửa</span>"
+                                                : "<a href=\"gddangkilich.jsp?action=sua&idCa=" + idCaHienTai + "\">Sửa</a>";
+                                                
+                                        String linkXoaHtml = isApproved 
+                                                ? "<span class='disabled-link'>Xóa</span>"
+                                                : "<a href=\"gddangkilich.jsp?action=xoa&idCa=" + idCaHienTai + "\">Xóa</a>";
                 %>
                     <tr>
                         <td><%= stt++ %></td>

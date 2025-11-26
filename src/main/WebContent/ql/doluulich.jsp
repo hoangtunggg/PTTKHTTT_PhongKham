@@ -5,21 +5,14 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Xử lý Lưu Lịch Chính Thức</title>
-<style>
-    body { font-family: Arial, sans-serif; text-align: center; padding-top: 50px; }
-    .message { padding: 20px; border-radius: 5px; margin: 20px auto; width: 400px; }
-    .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
-    .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
-    .button-quaylai { margin-top: 20px; padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; }
-</style>
 </head>
 <body>
 <%
-    ThanhVien currentQL = (ThanhVien)session.getAttribute("quanly");
+ThanhVien currentQL = (ThanhVien)session.getAttribute("quanly");
     BacSi bsDangChon = (BacSi)session.getAttribute("bacsidangchon");
     
-    ArrayList<ThongTinDangKiBacSi> listDKBS = 
-        (ArrayList<ThongTinDangKiBacSi>)session.getAttribute("listDangKyBacSi");
+    ArrayList<ThongTinLichLamBacSi> listDKBS = 
+        (ArrayList<ThongTinLichLamBacSi>)session.getAttribute("listDangKyBacSi");
     
     boolean success = false;
     String statusMessage = "";
@@ -33,10 +26,10 @@
         statusMessage = "Chưa có lịch làm việc nào để lưu. Vui lòng thêm lịch trước.";
     } else {
         
-        ThongtinlichchinhthucDAO ttlichchinhthucDAO = new ThongtinlichchinhthucDAO(); 
+        ThongtinlichlambacsiDAO ttindkibsiDAO = new ThongtinlichlambacsiDAO(); 
         int idQuanLy = currentQL.getId();
         
-        success = ttlichchinhthucDAO.luuLichChinhThuc(listDKBS, idQuanLy); 
+        success = ttindkibsiDAO.luuLichChinhThuc(listDKBS, idQuanLy); 
         
         if (success) {
             session.removeAttribute("listDangKyBacSi");

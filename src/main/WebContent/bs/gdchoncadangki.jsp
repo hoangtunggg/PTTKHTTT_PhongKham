@@ -72,17 +72,16 @@
         color: #000;
     }
 </style>
+</style>
 </head>
 <body>
 <%
-    // 1. LẤY ĐỐI TƯỢNG BÁC SĨ VÀ LOGGING
-    BacSi bs = (BacSi)session.getAttribute("bacsi");
+BacSi bs = (BacSi)session.getAttribute("bacsi");
     
     if(bs == null){
         response.sendRedirect("dangnhap.jsp?err=timeout");
         return;
     }
-    // ... (Phần logic còn lại giữ nguyên)
     
     Integer idTuanlamviecObj = (Integer) session.getAttribute("idTuanlamviec");
     if (idTuanlamviecObj == null) {
@@ -96,15 +95,15 @@
     
     TuanLamViec tuanHienTai = tuanDAO.getTuanById(idTuanlamviec);
     ArrayList<CaDangKi> listTatCaCa = caDAO.getDSCaTheoTuan2(idTuanlamviec);
-    ArrayList<ThongTinDangKiBacSi> listDKBS = 
-        (ArrayList<ThongTinDangKiBacSi>)session.getAttribute("listDangKyBacSi");
+    ArrayList<ThongTinLichLamBacSi> listDKBS = 
+        (ArrayList<ThongTinLichLamBacSi>)session.getAttribute("listDangKyBacSi");
     if (listDKBS == null) {
-        listDKBS = new ArrayList<ThongTinDangKiBacSi>();
+        listDKBS = new ArrayList<ThongTinLichLamBacSi>();
     }
-    Set<Integer> registeredCaIds = new HashSet<>();
-    for (ThongTinDangKiBacSi dk : listDKBS) {
+    Set<Integer> caDaDangki = new HashSet<>();
+    for (ThongTinLichLamBacSi dk : listDKBS) {
         if (dk.getCaDangKi() != null) {
-            registeredCaIds.add(dk.getCaDangKi().getId());
+        	caDaDangki.add(dk.getCaDangKi().getId());
         }
     }
     
@@ -112,14 +111,11 @@
     
     if (listTatCaCa != null) {
         for (CaDangKi caTuan : listTatCaCa) {
-            boolean isAlreadyRegistered = registeredCaIds.contains(caTuan.getId());
+            boolean daDuocDangKi = caDaDangki.contains(caTuan.getId());
             
-            // LOGIC KIỂM TRA SĨ SỐ: Ca có thể đăng ký nếu chưa được đăng ký và CÒN CHỖ
-            // SoNguoiDaDuyet < SoNguoiToiDa
-            boolean isFull = (caTuan.getSoNguoiDaDuyet() >= caTuan.getSoNguoiToiDa());
+            boolean daDay = (caTuan.getSoNguoiDaDuyet() >= caTuan.getSoNguoiToiDa());
             
-            // Chỉ thêm vào danh sách hiển thị nếu thỏa mãn cả hai điều kiện
-            if (!isAlreadyRegistered) {
+            if (!daDuocDangKi) {
             	listCaKhongTrung.add(caTuan);
             }
         }
@@ -128,7 +124,6 @@
     String tenTuanHienThi = (tuanHienTai != null && tuanHienTai.getNgayBatDau() != null && tuanHienTai.getNgayKetThuc() != null) 
         ? "(từ " + tuanHienTai.getNgayBatDau() + " – " + tuanHienTai.getNgayKetThuc() + ")"
         : "(Tuần không xác định)";
-    
 %>
 <div>
     <h2>Chọn ca đăng kí</h2>
