@@ -139,43 +139,63 @@ public class ThongtinlichlambacsiDAO extends DAO {
 	    }
 	    return listBacSi;
 	}
+    
+    public ArrayList<BacSi> getDSBacSiDaDuyetTheoTuan(int idTuan) {
+        ArrayList<BacSi> listBS = new ArrayList<>();
+        
+
+        String sql = "SELECT DISTINCT BS.maBS, TV.hoTen " +
+                     "FROM tblThongTinLichChinhThuc LCT " +
+                     "INNER JOIN tblThongTinDangKiBacSi TDKI ON LCT.tblThongtindangkibacsiid = TDKI.id " +
+                     "INNER JOIN tblCaDangKi CDK ON TDKI.tblCadangkid = CDK.id " +
+                     "INNER JOIN tblBacSi BS ON TDKI.tblBacsiid = BS.maBS " +
+                     "INNER JOIN tblThanhVien TV ON BS.tblThanhVienid = TV.id " +
+                     "WHERE CDK.tblTuanLamviecid = ? AND LCT.trangthaiduyet = 1"; 
+        
+        try {
+            PreparedStatement ps = con.prepareStatement(sql);
+            ps.setInt(1, idTuan);
+            
+            ResultSet rs = ps.executeQuery();
+            while(rs.next()) {
+                BacSi bs = new BacSi();
+                bs.setMaBS(rs.getString("maBS"));
+                bs.setHoTen(rs.getString("hoTen"));
+                
+                listBS.add(bs);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return listBS;
+    }
 	
 
     public boolean luuLichChinhThuc(ArrayList<ThongTinLichLamBacSi> listLichDK, int idQuanLy) {
         if (listLichDK == null || listLichDK.isEmpty()) return false;
-        
         boolean kq = false;
-        
-        // SQLs cần thiết
-        // UPDATE: Cập nhật trạng thái và gán ID Quản lý cho bản ghi cũ
-        final String SQL_UPDATE_TDKI = "UPDATE tblThongTinLichLamBacSi SET trangthai = 'DA_DUYET', tblQuanlyid = ? WHERE id = ?";
-        
-        // INSERT: Chèn bản ghi MỚI với trạng thái DA_DUYET và gán ID Quản lý
-        final String SQL_INSERT_TDKI = "INSERT INTO tblThongTinLichLamBacSi(ngayTao, tblCadangkid, tblBacsiid, trangthai, tblQuanlyid) VALUES(NOW(), ?, ?, 'DA_DUYET', ?)";
+
+        final String sql_capnhat = "UPDATE tblThongTinLichLamBacSi SET trangthai = 'DA_DUYET', tblQuanlyid = ? WHERE id = ?";
+        final String sql_themmoi = "INSERT INTO tblThongTinLichLamBacSi(ngayTao, tblCadangkid, tblBacsiid, trangthai, tblQuanlyid) VALUES(NOW(), ?, ?, 'DA_DUYET', ?)";
         
         try {
             this.con.setAutoCommit(false);
             
             for (ThongTinLichLamBacSi dk : listLichDK) {
-                int currentDkId = dk.getId();
-                
-                // Xử lý bản ghi KHÔNG có ID hợp lệ (Bản nháp mới)
-                if (currentDkId == 0) {
-                    // TRƯỜNG HỢP A: BẢN GHI MỚI (ID = 0) -> PHẢI INSERT
-                    
-                    try (PreparedStatement psInsertTDKI = con.prepareStatement(SQL_INSERT_TDKI)) {
-                        psInsertTDKI.setInt(1, dk.getCaDangKi().getId()); 
-                        psInsertTDKI.setString(2, dk.getBacSi().getMaBS());
-                        psInsertTDKI.setInt(3, idQuanLy); // Gán ID Quản lý
-                        psInsertTDKI.executeUpdate();
+                int idDK = dk.getId();
+
+                if (idDK == 0) {
+                    try (PreparedStatement psThem = con.prepareStatement(sql_themmoi)) {
+                    	psThem.setInt(1, dk.getCaDangKi().getId()); 
+                    	psThem.setString(2, dk.getBacSi().getMaBS());
+                    	psThem.setInt(3, idQuanLy);
+                    	psThem.executeUpdate();
                     }
                 } else {
-                    // TRƯỜNG HỢP B: BẢN GHI CŨ (ID > 0) -> UPDATE TRẠNG THÁI VÀ GÁN QL
-                    
-                    try (PreparedStatement psUpdate = con.prepareStatement(SQL_UPDATE_TDKI)) {
-                        psUpdate.setInt(1, idQuanLy); // Tham số 1: tblQuanlyid
-                        psUpdate.setInt(2, currentDkId); // Tham số 2: ID bản ghi
-                        psUpdate.executeUpdate();
+                    try (PreparedStatement psCapNhat = con.prepareStatement(sql_capnhat)) {
+                    	psCapNhat.setInt(1, idQuanLy);
+                    	psCapNhat.setInt(2, idDK);
+                    	psCapNhat.executeUpdate();
                     }
                 }
             }

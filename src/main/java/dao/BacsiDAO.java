@@ -91,4 +91,37 @@ public class BacsiDAO extends DAO {
         }
         return listBS;
     }
+    
+    public ArrayList<BacSi> getDSBacSiByKeyword(String keyword) {
+        ArrayList<BacSi> listBS = null;
+        String searchPattern = "%" + keyword + "%";
+        
+        String sql = "{call TimKiemBS(?)}"; 
+        
+        try (CallableStatement cs = con.prepareCall(sql)) {
+            cs.setString(1, searchPattern);
+            
+            try (ResultSet rs = cs.executeQuery()) {
+                while (rs.next()) {
+                    if (listBS == null) {
+                        listBS = new ArrayList<>();
+                    }
+
+                    ChuyenKhoa ck = new ChuyenKhoa();
+                    ck.setTenKhoa(rs.getString("TenChuyenKhoa")); 
+
+                    BacSi bs = new BacSi();
+                    bs.setMaBS(rs.getString("maBS"));
+                    bs.setHoTen(rs.getString("HoTenBacSi")); 
+                    bs.setChuyenKhoa(ck); 
+                    
+                    listBS.add(bs);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            listBS = null;
+        }
+        return listBS;
+    }
 }

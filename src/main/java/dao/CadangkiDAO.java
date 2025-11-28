@@ -44,7 +44,6 @@ public class CadangkiDAO extends DAO {
     
     public ArrayList<CaDangKi> getDSCaTheoTuan2(int idTuanlamviec) {
         ArrayList<CaDangKi> listCa = new ArrayList<>();
-        // Gọi SP mới để lấy số người tối đa và số người đã đăng ký
         String sql = "{call LayDSCaVaSoNguoiDaDuyet(?)}"; 
 
         try (CallableStatement cs = con.prepareCall(sql)) {
@@ -54,16 +53,13 @@ public class CadangkiDAO extends DAO {
                 while (rs.next()) {
                     CaDangKi ca = new CaDangKi();
                     
-                    // Ánh xạ các trường cơ bản
                     ca.setId(rs.getInt("id"));
                     ca.setNgayLamViec(rs.getString("ngaylamviec"));
                     ca.setCaLamViec(rs.getString("calamviec"));
                     
-                    // ÁNH XẠ DỮ LIỆU SĨ SỐ MỚI
                     ca.setSoNguoiToiDa(rs.getInt("SoNguoiToiDa")); 
                     ca.setSoNguoiDaDuyet(rs.getInt("SoNguoiDaDuyet"));
-                    
-                    // Ánh xạ Tuần
+
                     TuanLamViec tlv = new TuanLamViec();
                     tlv.setId(rs.getInt("idTuan"));
                     ca.setTuanLamViec(tlv);

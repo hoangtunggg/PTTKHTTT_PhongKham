@@ -17,7 +17,7 @@ if(ql == null){
 %>
 <h2>Trang chủ kế toán</h2>
 
-<a href="gdlenlichlamviec.jsp">
+<a href="gdthanhtoantheotuan.jsp">
 	<button>Thanh toán theo tuần</button>
 </a>
 <br>

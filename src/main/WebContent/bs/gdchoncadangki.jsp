@@ -26,11 +26,11 @@
     }
     table {
         width: 100%;
-        border-collapse: collapse; /* Xóa khoảng trống giữa các ô */
+        border-collapse: collapse; 
         margin: 20px 0;
     }
     th, td {
-        border: 1px solid #aaa; /* Viền bảng rõ ràng */
+        border: 1px solid #aaa;
         padding: 10px;
         text-align: center;
     }
@@ -44,12 +44,12 @@
         border: 1px solid #999;
         background-color: #f0f0f0;
         cursor: not-allowed;
-        pointer-events: none; /* Ngăn không cho click */
+        pointer-events: none;
     }
     
     a {
         text-decoration: none;
-        color: #007bff; /* Màu xanh dương cho liên kết */
+        color: #007bff;
         padding: 5px 10px;
         border: 1px solid #007bff;
         border-radius: 3px;
@@ -60,7 +60,7 @@
         background-color: #007bff;
         color: white;
     }
-    a[href="gddangkilich.jsp"] { /* Style cho nút Quay lại */
+    a[href="gddangkilich.jsp"] { 
         display: inline-block;
         margin-top: 15px;
         background-color: #ccc;
@@ -71,7 +71,6 @@
         background-color: #bbb;
         color: #000;
     }
-</style>
 </style>
 </head>
 <body>

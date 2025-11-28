@@ -61,7 +61,6 @@ if(session.getAttribute("quanly") == null){
             <% 
             } else {
                 for (BacSi bs : listBacSiDangKy) {
-                    // Lấy dữ liệu an toàn
                     String hoTen = (bs.getHoTen() != null) ? bs.getHoTen() : "Không rõ";
                     String sdt = (bs.getSdt() != null) ? bs.getSdt() : "N/A";
                     String chuyenKhoa = (bs.getChuyenKhoa() != null && bs.getChuyenKhoa().getTenKhoa() != null) 
