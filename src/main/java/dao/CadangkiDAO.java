@@ -14,35 +14,8 @@ public class CadangkiDAO extends DAO {
     public CadangkiDAO() {
         super();
     }
-
-    public ArrayList<CaDangKi> getDSCaTheoTuan(int idTuanlamviec) {
-        ArrayList<CaDangKi> listCa = null;
-        String sql = "{call LayDSCaTheoTuan(?)}"; 
-        try (CallableStatement cs = con.prepareCall(sql)) {
-            cs.setInt(1, idTuanlamviec);
-            try (ResultSet rs = cs.executeQuery()) {
-                while (rs.next()) {
-                    if (listCa == null) {
-                        listCa = new ArrayList<CaDangKi>();
-                    }
-                    CaDangKi ca = new CaDangKi();
-                    ca.setId(rs.getInt("id"));
-                    ca.setNgayLamViec(rs.getString("ngaylamviec"));
-                    ca.setCaLamViec(rs.getString("calamviec"));
-                    TuanLamViec tlv = new TuanLamViec();
-                    tlv.setId(rs.getInt("idTuan"));
-                    ca.setTuanLamViec(tlv);
-                    listCa.add(ca);
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            listCa = null;
-        }
-        return listCa;
-    }
     
-    public ArrayList<CaDangKi> getDSCaTheoTuan2(int idTuanlamviec) {
+    public ArrayList<CaDangKi> getDSCaTheoTuan(int idTuanlamviec) {
         ArrayList<CaDangKi> listCa = new ArrayList<>();
         String sql = "{call LayDSCaVaSoNguoiDaDuyet(?)}"; 
 

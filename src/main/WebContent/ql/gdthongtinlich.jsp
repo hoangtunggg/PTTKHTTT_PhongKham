@@ -5,6 +5,18 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Thông tin lịch làm việc</title>
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse; 
+        margin-top: 10px;
+    }
+    th, td {
+        border: 1px solid #000;
+        padding: 12px;
+        text-align: center;
+    }
+</style>
 </head>
 <body>
 <%

@@ -6,17 +6,8 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Lên lịch làm việc</title>
 <style>
-    /* CSS được giữ nguyên để định dạng */
-    body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
-    .container { width: 600px; margin: 0 auto; border: 1px solid #ccc; padding: 20px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
-    h2 { color: #333; }
-    .tuan-info { margin-bottom: 20px; font-weight: bold; }
     table { width: 100%; border-collapse: collapse; margin-top: 15px; }
     th, td { border: 1px solid #000; padding: 10px; text-align: center; }
-    th { background-color: #f0f0f0; }
-    .button-quaylai { background-color: #00bcd4; color: white; padding: 10px 20px; border: none; cursor: pointer; margin-top: 20px; text-decoration: none; display: inline-block; }
-    .search-input { padding: 8px; width: 300px; border: 1px solid #ccc; border-radius: 4px; }
-    .search-button { padding: 8px 15px; background-color: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
 </style>
 </head>
 <body>

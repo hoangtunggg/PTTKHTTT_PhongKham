@@ -6,25 +6,20 @@
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Lịch Làm Việc Dự Kiến</title>
 <style>
-    body { font-family: Arial, sans-serif; text-align: center; margin: 20px; }
-    .container { width: 90%; margin: 0 auto; padding: 20px; }
-    h2 { margin-bottom: 5px; }
-    .tuan-info { margin-bottom: 20px; font-weight: bold; }
-    table { width: 100%; border-collapse: collapse; margin: 0 auto; }
-    th, td { border: 1px solid #000; padding: 10px; text-align: center; }
-    th { background-color: #f0f0f0; }
-    .button-group { margin-top: 30px; }
-    .button-group a, .button-group button { 
-        padding: 10px 15px; 
-        border: none; 
-        cursor: pointer; 
-        margin: 5px; 
-        text-decoration: none;
-        color: white;
+    table { 
+        width: 70%; 
+        border-collapse: collapse; 
+        margin: 20px auto;
+        font-size: 14px; 
     }
-    .button-group a { background-color: #dc3545; }
-    .button-group button[type="submit"] { background-color: #007bff; }
-    .button-group a:nth-child(2) { background-color: #28a745; }
+    th, td { 
+        border: 1px solid #000; 
+        padding: 6px; 
+        text-align: center; 
+    }
+    th { 
+        background-color: #f0f0f0; 
+    }
 </style>
 </head>
 <body>

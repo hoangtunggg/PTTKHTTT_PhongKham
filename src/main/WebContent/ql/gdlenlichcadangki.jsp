@@ -5,43 +5,6 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <title>Chọn ca đăng kí</title>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        text-align: center;
-        padding: 20px;
-    }
-    div {
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 10px;
-    }
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 15px 0;
-    }
-    th, td {
-        border: 1px solid #000;
-        padding: 8px;
-        text-align: center;
-    }
-    th {
-        background-color: #e0e0e0;
-    }
-    a {
-        text-decoration: none;
-        color: #007bff;
-        padding: 5px 10px;
-        border: 1px solid #007bff;
-        border-radius: 3px;
-        display: inline-block;
-    }
-    a:hover {
-        background-color: #007bff;
-        color: white;
-    }
-</style>
 </head>
 <body>
 <%
